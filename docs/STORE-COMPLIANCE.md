@@ -171,8 +171,8 @@ this reason; keep it that way.
       project's own team, so password-reset codes never reach players
 - [ ] RevenueCat `appl_` / `goog_` keys registered as `EXPO_PUBLIC_RC_IOS_KEY` /
       `EXPO_PUBLIC_RC_ANDROID_KEY` in the EAS `production` environment
-- [ ] Supabase URL and anon key added to the EAS `production` environment
-      (today they are in `preview` only)
+- [x] Supabase URL and anon key in the EAS `production` environment (shared
+      with `preview`, 2026-12-18; the unused OneSignal variable was deleted)
 - [x] Google / Apple sign-in hidden for v1 (section 8a)
 - [x] iPad support off (`supportsTablet: false`), so no iPad screenshots
 - [x] Android adaptive icon (`assets/adaptive-icon.png`)
