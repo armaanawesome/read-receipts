@@ -40,6 +40,15 @@ interface Props {
   readonly style?: object;
 }
 
+/**
+ * Off until the providers are switched on in the Supabase dashboard
+ * (Authentication > Providers). A button that answers "not set up yet" is an
+ * App Review rejection, and email-only sign-in is acceptable to both stores.
+ * Turning this on also means dropping in the official button artwork first --
+ * see the note above and docs/STORE-COMPLIANCE.md section 8a.
+ */
+const PROVIDER_SIGN_IN_ENABLED = false;
+
 const PROVIDERS: readonly {
   readonly id: OAuthProvider;
   readonly labelKey: 'auth.continueApple' | 'auth.continueGoogle';
@@ -80,6 +89,8 @@ export function AuthProviderButtons({ onResult, style }: Props) {
     [busy, onResult],
   );
 
+  if (!PROVIDER_SIGN_IN_ENABLED) return null;
+
   return (
     <View style={[styles.root, style]}>
       {PROVIDERS.map(({ id, labelKey }) => {
@@ -113,6 +124,7 @@ export function AuthProviderButtons({ onResult, style }: Props) {
 /** The separator between the provider buttons and the email form. */
 export function AuthProviderDivider() {
   const t = useTranslator();
+  if (!PROVIDER_SIGN_IN_ENABLED) return null;
   return (
     <View style={styles.divider}>
       <View style={styles.rule} />

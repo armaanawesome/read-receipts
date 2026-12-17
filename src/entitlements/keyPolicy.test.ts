@@ -1,5 +1,40 @@
 import { describe, it, expect } from 'vitest';
-import { decidePurchasesMode } from './keyPolicy';
+import { choosePurchasesKey, decidePurchasesMode } from './keyPolicy';
+
+/**
+ * Store builds need the platform's own key: `appl_` for the App Store, `goog_`
+ * for Google Play. The Test Store key works on both but only in Debug. Until
+ * this existed the app read the Test Store key alone, so every store build ran
+ * with purchases switched off however the dashboard was set up.
+ */
+describe('choosePurchasesKey', () => {
+  const keys = { ios: 'appl_ios', android: 'goog_android', test: 'test_both' };
+
+  it('uses the App Store key on iOS', () => {
+    expect(choosePurchasesKey({ platform: 'ios', ...keys })).toBe('appl_ios');
+  });
+
+  it('uses the Google Play key on Android', () => {
+    expect(choosePurchasesKey({ platform: 'android', ...keys })).toBe('goog_android');
+  });
+
+  it('falls back to the Test Store key when this platform has no key yet', () => {
+    // How a dev build runs before the store accounts exist.
+    expect(choosePurchasesKey({ platform: 'android', ios: 'appl_ios', test: 'test_both' })).toBe(
+      'test_both',
+    );
+  });
+
+  it('treats a blank platform key as missing', () => {
+    // EAS hands back '' for a variable registered but left empty.
+    expect(choosePurchasesKey({ platform: 'ios', ios: '  ', test: 'test_both' })).toBe('test_both');
+  });
+
+  it('never hands one platform the other platform’s key', () => {
+    // An appl_ key on Android is rejected by the SDK; no key is the honest answer.
+    expect(choosePurchasesKey({ platform: 'android', ios: 'appl_ios' })).toBeUndefined();
+  });
+});
 
 /**
  * These tests guard a launch crash that reached a real device.

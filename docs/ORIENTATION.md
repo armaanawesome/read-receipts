@@ -69,7 +69,7 @@ Not done, and honest about it:
 | Android on a handset | The APK builds. Nobody has installed it. |
 | The four translations | Complete for all 16 packs. **No native speaker has read a word of it.** |
 | Screenshots, video, APK | Not started. All three need a physical device, so none can be done from the build machine. |
-| OneSignal push | Zero code. Deliberately cut. Not a dependency — ignore the `.env.example` placeholder. |
+| OneSignal push | Zero code. Deliberately cut. Not a dependency. |
 | Two case covers | `sunday-service` and `the-reunion` are owed. Blocked on design credits. |
 
 ---

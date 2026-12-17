@@ -3,10 +3,11 @@ import Purchases, {
   type PurchasesOffering,
   type PurchasesPackage,
 } from 'react-native-purchases';
+import { Platform } from 'react-native';
 
 export { CASE_PACK_ENTITLEMENT } from './ids';
 import { CASE_PACK_ENTITLEMENT } from './ids';
-import { decidePurchasesMode, type PurchasesMode } from './keyPolicy';
+import { choosePurchasesKey, decidePurchasesMode, type PurchasesMode } from './keyPolicy';
 import { isAnonymousId } from './identity';
 import { singleCaseEntitlement } from './access';
 import {
@@ -37,8 +38,15 @@ let mode: PurchasesMode | null = null;
 export async function configurePurchases(): Promise<PurchasesMode> {
   if (mode) return mode;
 
+  // Each EXPO_PUBLIC_ name is written out in full: Expo inlines these at build
+  // time only on a literal `process.env.NAME` read.
   const decided = decidePurchasesMode({
-    key: process.env.EXPO_PUBLIC_RC_TEST_STORE_KEY,
+    key: choosePurchasesKey({
+      platform: Platform.OS,
+      ios: process.env.EXPO_PUBLIC_RC_IOS_KEY,
+      android: process.env.EXPO_PUBLIC_RC_ANDROID_KEY,
+      test: process.env.EXPO_PUBLIC_RC_TEST_STORE_KEY,
+    }),
     isDev: __DEV__,
   });
 

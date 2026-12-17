@@ -123,7 +123,13 @@ questioned, that is the evidence.
 
 ## 8a. Third-party sign-in
 
-The app offers Continue with Google and Continue with Apple
+**Status (2026-12-17): hidden.** `PROVIDER_SIGN_IN_ENABLED` in
+`src/ui/AuthProviderButtons.tsx` is `false`, so version 1 ships email sign-in
+only, which both stores accept. Neither requirement below applies while it is
+off. Turn it on only after both providers are live in Supabase *and* the
+official artwork is in.
+
+The app can offer Continue with Google and Continue with Apple
 (`src/ui/AuthProviderButtons.tsx`). Two store requirements follow from that, and
 neither is satisfied yet.
 
@@ -158,6 +164,15 @@ this reason; keep it that way.
 - [ ] Privacy policy URL entered in both consoles
 - [ ] Account deletion URL entered in Play Console
 - [ ] DSA trader address decided (EU only)
-- [ ] Screenshots taken from the real app
-- [ ] Google and Apple providers enabled in Supabase, redirect URL allow-listed
-- [ ] Official Google and Apple button artwork in place (section 8a)
+- [ ] Screenshots taken from the real app -- iPhone 6.9" (1320 x 2868, no
+      Android status bar in shot) and Play (long side at most 2x the short side)
+- [ ] Play listing art: 512 x 512 icon and 1024 x 500 feature graphic
+- [ ] Custom SMTP set in Supabase -- the built-in sender only reaches the
+      project's own team, so password-reset codes never reach players
+- [ ] RevenueCat `appl_` / `goog_` keys registered as `EXPO_PUBLIC_RC_IOS_KEY` /
+      `EXPO_PUBLIC_RC_ANDROID_KEY` in the EAS `production` environment
+- [ ] Supabase URL and anon key added to the EAS `production` environment
+      (today they are in `preview` only)
+- [x] Google / Apple sign-in hidden for v1 (section 8a)
+- [x] iPad support off (`supportsTablet: false`), so no iPad screenshots
+- [x] Android adaptive icon (`assets/adaptive-icon.png`)
